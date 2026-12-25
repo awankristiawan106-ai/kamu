@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, My Baby</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. LAYAR KADO AWAL -->
+  <section id="intro-screen" class="screen active">
+    <div class="gift-box" id="open-gift-btn">
+      <div class="gift-lid">
+        <div class="bow"></div>
+      </div>
+      <div class="gift-body"></div>
+    </div>
+    <h1 class="intro-title">For you, my baby.</h1>
+    <p class="intro-sub">Tap the gift to open</p>
+  </section>
+
+  <!-- OVERLAY TRANSISI BUNGA -->
+  <div id="flower-transition" class="flower-overlay"></div>
+
+  <!-- 2. HALAMAN UTAMA (SEBELUM UNLOCK) -->
+  <main id="main-content" class="hidden">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-title">From me to you.</h1>
+      <p class="hero-sub">A little note for you, to say I’m glad I got to know you</p>
+      <div class="cute-heart-icon">💌</div>
+    </section>
+
+    <!-- Quote Note Card -->
+   <section class="note-section">
+      <div class="note-card">
+        <span class="pin left"></span>
+        <span class="pin right"></span>
+        <p>In your <span class="hl-pink">smile</span>, I found a little <span class="hl-green">peace</span>.</p>
+        <p>In your <span class="hl-red">laugh</span>, I found a little <span class="hl-peach">joy</span>.</p>
+      </div>
+    </section>
+
+    <!-- Passcode Section -->
+    <section id="lock-section" class="lock-section">
+      <div class="lock-icon" id="lock-trigger">
+        <div class="padlock">🔒</div>
+        <p class="lock-hint">Tap to open</p>
+      </div>
+
+      <div id="keypad-container" class="keypad-container hidden">
+        <div class="padlock-small">🔒</div>
+        <h2 class="passcode-title">Enter Passcode</h2>
+        <div class="dots" id="passcode-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="keypad">
+          <button onclick="pressKey('1')">1</button>
+          <button onclick="pressKey('2')">2</button>
+          <button onclick="pressKey('3')">3</button>
+          <button onclick="pressKey('4')">4</button>
+          <button onclick="pressKey('5')">5</button>
+          <button onclick="pressKey('6')">6</button>
+          <button onclick="pressKey('7')">7</button>
+          <button onclick="pressKey('8')">8</button>
+          <button onclick="pressKey('9')">9</button>
+          <button onclick="clearKey()">C</button>
+          <button onclick="pressKey('0')">0</button>
+          <button onclick="deleteKey()">⌫</button>
+        </div>
+        <p id="error-msg" class="error-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. LAYAR LOADING & UNLOCKED -->
+  <section id="loading-screen" class="screen">
+    <div class="rose-spinner">
+      <span>🌹</span><span>🌸</span><span>🌹</span><span>🌸</span>
+      <span>🌹</span><span>🌸</span><span>🌹</span><span>🌸</span>
+      <span>🌹</span><span>🌸</span><span>🌹</span><span>🌸</span>
+      <span>🌹</span><span>🌸</span><span>🌹</span><span>🌸</span>
+      <span>🌹</span><span>🌸</span><span>🌹</span><span>🌸</span>
+      <span>🌹</span><span>🌸</span><span>🌹</span><span>🌸</span>
+    </div>
+    <p id="loading-text" class="loading-text">LOADING...</p>
+  </section>
+
+  <!-- 4. HALAMAN GALERI & SURAT (SETELAH UNLOCK) -->
+  <section id="secret-content" class="hidden">
+    <div class="gallery-section">
+      <div class="polaroid-grid">
+        <div class="polaroid" style="--angle: -6deg;">
+          <img src="foto/images/foto1.jpg" alt="Foto 1" />
+        </div>
+        <div class="polaroid" style="--angle: 4deg;">
+          <img src="foto/images/foto2.jpg" alt="Foto 2" />
+        </div>
+        <div class="polaroid" style="--angle: -3deg;">
+          <img src="foto/images/foto3.jpg" alt="Foto 3" />
+        </div>
+        <div class="polaroid" style="--angle: 5deg;">
+          <img src="foto/images/foto4.jpg" alt="Foto 4" />
+        </div>
+        <div class="polaroid" style="--angle: -4deg;">
+          <img src="foto/images/foto5.jpg" alt="Foto 5" />
+        </div>
+        <div class="polaroid" style="--angle: 3deg;">
+          <img src="foto/images/foto6.jpg" alt="Foto 6" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Surat Cinta (Typewriter) -->
+    <div class="letter-section">
+      <div class="letter-paper">
+        <p id="typewriter-text"></p><span class="cursor">|</span>
+      </div>
+    </div>
+
+    <!-- Pesan Penutup -->
+    <footer class="closing-section">
+      <p class="heart-divider">♡</p>
+      <h2 class="closing-title">I will always love you</h2>
+      <p class="closing-sub">From, your forever</p>
+    </footer>
+  </section>
+<audio id="bg-music" src="musik.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>

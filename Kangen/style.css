@@ -1,0 +1,475 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, #fdf3e7 0%, #f9e3d2 50%, #f6e7dc 100%);
+  color: #4a3531;
+  font-family: 'Cormorant Garamond', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 1. LAYAR KADO */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fbf3ea;
+  z-index: 10;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.gift-box {
+  position: relative;
+  width: 110px;
+  height: 100px;
+  cursor: pointer;
+  animation: float 2.5s ease-in-out infinite;
+  margin-bottom: 24px;
+}
+
+.gift-body {
+  width: 100%;
+  height: 75px;
+  background: #f5b7c2;
+  border: 3px solid #9e5b67;
+  border-radius: 6px;
+  position: absolute;
+  bottom: 0;
+}
+
+.gift-body::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 100%;
+  background: #d96b80;
+}
+
+.gift-lid {
+  width: 120px;
+  height: 28px;
+  background: #f9cbd3;
+  border: 3px solid #9e5b67;
+  border-radius: 6px;
+  position: absolute;
+  top: 5px;
+  left: -5px;
+  z-index: 2;
+}
+
+.gift-lid .bow {
+  width: 36px;
+  height: 20px;
+  background: #d96b80;
+  border-radius: 50%;
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #9e5b67;
+}
+
+.intro-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.2rem;
+  color: #a64d5d;
+}
+
+.intro-sub {
+  margin-top: 8px;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+/* OVERLAY BUNGA */
+/* OVERLAY BUNGA */
+.flower-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(255, 244, 238, 0.96) 0%, rgba(251, 243, 234, 0.99) 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+}
+
+.flower-overlay.covering {
+  pointer-events: all;
+  visibility: visible;
+  opacity: 1;
+}
+
+.flower-overlay.fade-out {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+}
+
+.falling-flower {
+  position: absolute;
+  top: -10vh;
+  left: 0;
+  line-height: 1;
+  user-select: none;
+  will-change: transform, opacity;
+  animation:
+    fallSmooth var(--dur, 2.8s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards,
+    swaySmooth var(--sway-dur, 2.2s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes fallSmooth {
+  0% {
+    transform: translate3d(var(--x, 0vw), -12vh, 0) rotate(var(--rot-start, -15deg)) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--x, 0vw), 116vh, 0) rotate(var(--rot-end, 140deg)) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes swaySmooth {
+  0% {
+    margin-left: -18px;
+  }
+  100% {
+    margin-left: 18px;
+  }
+}
+/* 2. HALAMAN UTAMA */
+.hero-section {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.4rem;
+  color: #9e2a2b;
+}
+
+.hero-sub {
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #7d5a50;
+}
+
+.cute-heart-icon {
+  font-size: 6.5rem;
+  margin-top: 24px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* QUOTE NOTE */
+.note-section {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.note-card {
+  position: relative;
+  background: #fff9f2;
+  padding: 36px 40px;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(100, 60, 50, 0.12);
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  text-align: center;
+  max-width: 460px;
+  width: 100%;
+  border: 1px solid #ead8c8;
+}
+
+.pin {
+  position: absolute;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  background: #c8a287;
+  border-radius: 50%;
+}
+.pin.left { left: 16px; }
+.pin.right { right: 16px; }
+
+.hl-pink { background: #fde2e4; padding: 0 6px; border-radius: 4px; }
+.hl-green { background: #e2ece9; padding: 0 6px; border-radius: 4px; }
+.hl-red { background: #fad2e1; padding: 0 6px; border-radius: 4px; }
+.hl-peach { background: #ffedd8; padding: 0 6px; border-radius: 4px; }
+
+/* LOCK & KEYPAD */
+.lock-section {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.lock-icon {
+  text-align: center;
+  cursor: pointer;
+}
+
+.padlock {
+  font-size: 3.5rem;
+  background: #fff;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(158, 42, 43, 0.15);
+  margin: 0 auto 12px;
+  transition: transform 0.2s;
+}
+
+.padlock:hover { transform: scale(1.08); }
+
+.lock-hint {
+  font-style: italic;
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+.keypad-container {
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.padlock-small {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.passcode-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: #9e2a2b;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #c9a0a0;
+  transition: background 0.2s;
+}
+
+.dots span.filled {
+  background: #9e2a2b;
+  border-color: #9e2a2b;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 14px;
+  justify-content: center;
+}
+
+.keypad button {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid #e6cec6;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 1.4rem;
+  font-family: 'Cormorant Garamond', serif;
+  color: #4a3531;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.keypad button:hover {
+  background: #fff;
+  transform: scale(1.06);
+}
+
+.keypad button:active {
+  transform: scale(0.95);
+}
+
+.error-msg {
+  margin-top: 16px;
+  color: #c1121f;
+  font-size: 1rem;
+  min-height: 22px;
+}
+
+/* 3. LOADING SPINNER */
+.rose-spinner {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  animation: spin 3s linear infinite;
+  margin-bottom: 20px;
+}
+
+.rose-spinner span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.6rem;
+}
+.rose-spinner span:nth-child(1) { transform: rotate(0deg) translate(45px); }
+.rose-spinner span:nth-child(2) { transform: rotate(45deg) translate(45px); }
+.rose-spinner span:nth-child(3) { transform: rotate(90deg) translate(45px); }
+.rose-spinner span:nth-child(4) { transform: rotate(135deg) translate(45px); }
+.rose-spinner span:nth-child(5) { transform: rotate(180deg) translate(45px); }
+.rose-spinner span:nth-child(6) { transform: rotate(225deg) translate(45px); }
+.rose-spinner span:nth-child(7) { transform: rotate(270deg) translate(45px); }
+.rose-spinner span:nth-child(8) { transform: rotate(315deg) translate(45px); }
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-style: italic;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: #9e2a2b;
+}
+
+/* 4. GALERI POLAROID */
+.gallery-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.polaroid-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 36px 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  transform: rotate(var(--angle));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 240px;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+  z-index: 5;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+/* SURAT CINTA */
+.letter-section {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px 60px;
+}
+
+.letter-paper {
+  background: #fffaf4;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 43px,
+    #f0e2d5 44px
+  );
+  max-width: 820px; /* sebelumnya 650px */
+  width: 100%;
+  min-height: 460px; /* tambahan agar kotak surat lebih tinggi */
+  padding: 52px 48px; /* sebelumnya 40px 36px */
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(90, 50, 40, 0.1);
+  font-family: 'Caveat', cursive;
+  font-size: 2rem; /* sebelumnya 1.5rem */
+  line-height: 44px; /* sebelumnya 32px */
+  color: #4a3531;
+}
+
+.cursor {
+  display: inline-block;
+  color: #9e2a2b;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* PENUTUP */
+.closing-section {
+  text-align: center;
+  padding: 30px 20px 80px;
+}
+
+.heart-divider {
+  font-size: 1.6rem;
+  color: #c97a7e;
+  margin-bottom: 10px;
+}
+
+.closing-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  color: #9e2a2b;
+}
+
+.closing-sub {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 1.1rem;
+  opacity: 0.75;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
